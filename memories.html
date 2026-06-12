@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polaroid Gallery</title>
+
+    <style>
+      body {
+        margin: 0;
+        bottom: 20px;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background-image: url("flowers.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      /* Grid layout */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        padding: 40px;
+      }
+
+      /* Polaroid style */
+      .polaroid {
+        width: 250px;
+        height: 280px;
+        background: lightgray;
+        padding: 10px 10px 25px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        animation: float 4s ease-in-out infinite;
+        transition: transform 0.3s ease;
+      }
+
+      /* image inside */
+      .polaroid img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+      }
+
+      /* hover effect */
+      .polaroid:hover {
+        transform: scale(1.1) rotate(2deg);
+        z-index: 2;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-200px) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      /* small screen responsive */
+      @media (max-width: 900px) {
+        .gallery {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 500px) {
+        .gallery {
+          grid-template-columns: repeat(1, 1fr);
+        }
+      }
+
+      .btn-main {
+        position: absolute;
+        left: 89%;
+        height: 28px;
+        top: 105px;
+        margin-top: 530px;
+        z-index: 6;
+        padding: 14px 18px;
+        border: none;
+        border-radius: 40px;
+        background: #1e3a5f;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        letter-spacing: 1px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <a href="mails.html" class="btn-main">Back to Gifts</a>
+
+    <div class="gallery">
+      <div class="polaroid">
+        <img src="rb1.jpg" alt="pic1" />
+      </div>
+
+      <div class="polaroid">
+        <img src="rb2.jpg" alt="pic2" />
+      </div>
+
+      <div class="polaroid">
+        <img src="rb3.jpg" alt="pic3" />
+      </div>
+
+      <div class="polaroid">
+        <img src="rb4.jpg" alt="pic4" />
+      </div>
+
+      <div class="polaroid">
+        <img src="rb5.jpg" alt="pic5" />
+      </div>
+
+      <div class="polaroid">
+        <img src="rb6.jpg" alt="pic6" />
+      </div>
+
+      <div class="polaroid">
+        <img src="rb7.jpg" alt="pic7" />
+      </div>
+
+      <div class="polaroid">
+        <img src="rb8.jpg" alt="pic8" />
+      </div>
+    </div>
+  </body>
+</html>

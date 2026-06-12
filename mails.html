@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Envelope Love Letter</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: url("cameras.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+      }
+
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s ease;
+        z-index: 5;
+      }
+
+      .open ~ .overlay {
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .container {
+        position: relative;
+        z-index: 10;
+      }
+
+      .envelope {
+        position: relative;
+        margin-left: -130px;
+        margin-right: 90px;
+        width: 400px;
+        height: 222px;
+        cursor: pointer;
+        transition: 0.3s ease;
+        filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.2));
+        outline: #444 solid 5px;
+        border-radius: 14px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      .envelope:hover {
+        transform: scale(1.02);
+      }
+
+      .base {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: #ff4d6d;
+        border-radius: 14px;
+        z-index: 2;
+      }
+
+      .flap {
+        position: absolute;
+        top: 0;
+        width: 100%;
+        border-radius: 14px 14px 0 0;
+        height: 50%;
+        background: #ff2f57;
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top;
+        transition: 0.6s ease;
+        z-index: 3;
+      }
+
+      .heart {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: white;
+        top: 90px;
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+        z-index: 4;
+      }
+
+      .heart::before,
+      .heart::after {
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        background: white;
+        border-radius: 50%;
+      }
+
+      .heart::before {
+        top: -15px;
+      }
+      .heart::after {
+        left: -15px;
+      }
+
+      .letter {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.2);
+        width: 90%;
+        max-width: 650px;
+        max-height: 85vh;
+        background: bisque;
+        padding: 30px;
+        z-index: 20;
+        opacity: 0;
+        transition: 0.3s ease;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        overflow-y: auto;
+      }
+
+      .letter p {
+        font-size: 16px;
+        text-align: justify;
+        color: #444;
+        white-space: pre-wrap;
+      }
+
+      .open .flap {
+        transform: rotateX(180deg);
+      }
+
+      .open .heart {
+        transform: translateX(-50%) rotate(225deg) scale(1.1);
+      }
+
+      .open .letter {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .heart-float {
+        position: fixed;
+        font-size: 20px;
+        pointer-events: none;
+        animation: floatUp 2.5s linear forwards;
+        z-index: 999;
+      }
+
+      @keyframes floatUp {
+        0% {
+          transform: translateY(0) scale(1);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-200px) scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      .click-text {
+        position: absolute;
+        bottom: -40px;
+        width: 100%;
+        text-align: center;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        font-weight: bold;
+        animation: blink 1.5s infinite;
+      }
+
+      .click-texts {
+        position: absolute;
+        left: 5px;
+        bottom: -60px;
+        width: 100%;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        font-weight: bold;
+        animation: blink 1.5s infinite;
+      }
+
+      h4 {
+        position: absolute;
+        left: 680px;
+        bottom: 100px;
+        width: 100%;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        font-weight: bold;
+        animation: blink 1.5s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+
+      #album {
+        position: relative;
+        left: 90px;
+        right: 10px;
+        width: 300px;
+        height: 300px;
+        cursor: pointer;
+      }
+
+      /* COVER */
+      #cover {
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: #111;
+        border-radius: 10px;
+        overflow: hidden;
+        z-index: 2;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+      }
+
+      #cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* VINYL */
+      #vinyl {
+        position: absolute;
+        top: 10px;
+        left: 0;
+        width: 280px;
+        height: 280px;
+        border-radius: 50%;
+        z-index: 1;
+        transition: 0.8s ease;
+
+        background: radial-gradient(
+          circle at center,
+          #b00 0 25%,
+          #222 12% 16%,
+          #000 16% 100%
+        );
+
+        box-shadow:
+          inset 0 0 0 2px rgba(255, 255, 255, 0.05),
+          inset 0 0 30px rgba(255, 255, 255, 0.08),
+          0 10px 20px rgba(0, 0, 0, 0.35);
+      }
+
+      /* VINYL LINES */
+      #vinyl::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+
+        background: repeating-radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.05) 0px,
+          rgba(255, 255, 255, 0.05) 2px,
+          transparent 3px,
+          transparent 5px
+        );
+      }
+
+      /* CENTER */
+      #center {
+        position: absolute;
+        top: 33%;
+        left: 33%;
+        width: 34%;
+        height: 34%;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: inset 0 0 0 5px rgba(150, 150, 150, 0.5);
+      }
+
+      #center img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      /* OPEN */
+      #album.open #vinyl {
+        left: 60%;
+        animation: spin 3s linear infinite;
+      }
+
+      /* SPIN */
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* TEXT */
+      #text {
+        position: absolute;
+        bottom: -50px;
+        width: 100%;
+        text-align: center;
+        font-size: 18px;
+        color: #333;
+      }
+
+      /* MOBILE */
+      @media (max-width: 500px) {
+        #album {
+          width: 240px;
+          height: 240px;
+        }
+
+        #cover {
+          width: 240px;
+          height: 240px;
+        }
+
+        #vinyl {
+          width: 400px;
+          height: 400px;
+        }
+
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="envelope" id="envelope">
+        <div class="base"></div>
+        <div class="flap"></div>
+        <div class="heart"></div>
+      </div>
+
+      <div class="click-texts">Click the envelope ❤️ </div>
+    </div>
+
+    <div class="letter">
+      <p>
+     Dear Gia,
+
+     Happy 5th Monthsary to my #1 supportive girlfriend, my no.1 most tilted ka duo sa codm, and my partner in crime.
+
+     It has been 151 days since the day I told you “I love you” for the first time (January 14 at exactly 12:25 pm). I’m so glad I had the courage to say those three words because it became the beginning of something so beautiful between us. I never expected that someone could bring so much happiness, comfort, and warmth into my life.
+
+     I’m really happy because it’s already our 5th monthsary. I still remember the moment you gathered the courage to tell me how you felt. I never expected that simple confession would become the start of something so beautiful in my life.
+
+     Thank you for your patience, understanding, and for staying by my side through both the easy and difficult days. Thank you for every laugh we’ve shared, every conversation we’ve had, every problem and overthinking we’ve been able to fix together, and every memory we’ve created from playing Roblox, Minecraft, to CODM.
+
+     Mahal, always remember na mahal na mahal kita. Hinding-hindi ako mapapagod o magsasawang mahalin ka dahil loving you is one of the greatest happinesses in my life. I will always assure you that I’m all yours, and I’m not going anywhere. Nandito lang ako sa tabi mo, and hinding-hindi kita iiwan, okiii?
+
+     And remember the promise I made to you that you will be my last. Hindi ko man alam kung ano ang mga pagsubok na haharapin natin sa hinaharap, pero alam kong gusto kong harapin yung mga yon na kasama ka.
+
+     Thank you for loving me, understanding me, and staying by my side. No matter how many months or years pass, my feelings for you will remain the same. I will continue choosing you, supporting you, and loving you with all my heart.
+
+
+     Happy Monthsary, Mahal
+      </p>
+    </div>
+
+
+    <div class="flower">
+      <img src="tulips flower.png" alt="Tulips Flower" width="250" height="450" style="cursor: pointer; transition: 0.3s ease;"
+      onmouseover="this.style.transform = 'scale(1.2)'" onmouseout="this.style.transform = 'scale(1)'" onclick="window.location.href = 'memories.html'" />
+    </div> 
+
+    <h4>Click the Tulips 🌷</h4>
+
+    <div id="album">
+      <div id="cover">
+        <img src="Risk it All.jpg" />
+      </div>
+
+      <div id="vinyl">
+        <div id="center">
+          <img
+            src="disk.jpg"
+          />
+        </div>
+      </div>
+
+      <div class="click-text">Click the Album 🔊</div>
+
+
+    <!-- MUSIC -->
+    <audio id="song" loop>
+      <source src="Bruno Mars - Risk It All.mp3" type="audio/mp3" />
+    </audio>
+
+    <script>
+      const album = document.getElementById("album");
+      const song = document.getElementById("song");
+
+      album.addEventListener("click", () => {
+        album.classList.toggle("open");
+
+        if (album.classList.contains("open")) {
+          song.play();
+        } else {
+          song.pause();
+          song.currentTime = 0;
+        }
+      });
+    </script>
+
+    <div class="overlay"></div>
+
+    <script>
+      const envelope = document.getElementById("envelope");
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart-float");
+        heart.innerHTML = "❤️";
+
+        heart.style.left =
+          window.innerWidth / 2 + (Math.random() * 200 - 100) + "px";
+        heart.style.top = window.innerHeight / 2 + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 2500);
+      }
+
+      envelope.addEventListener("click", () => {
+        document.body.classList.toggle("open");
+
+        if (document.body.classList.contains("open")) {
+          for (let i = 0; i < 10; i++) {
+            setTimeout(createHeart, i * 120);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>

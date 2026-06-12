@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Locked Love Letter</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-image: url("our polaroid pictures.jpg");
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        overflow: hidden;
+      }
+
+      /* blurry background */
+      body::before {
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: 100%;
+      }
+
+      /* center content */
+      .container {
+        position: relative;
+        text-align: center;
+        z-index: 2;
+      }
+
+      .small-title {
+        font-size: 20px;
+        letter-spacing: 3px;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        margin-bottom: 10px;
+      }
+
+      h1 {
+        font-size: 65px;
+        font-family: "Dancing Script", cursive;
+        color: white;
+        text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        margin-bottom: 125px;
+        margin-left: 70px;
+        margin-right: 70px;
+      }
+
+      .message {
+        color: rgba(0, 0, 0, 0.5);
+        margin-bottom: 30px;
+      }
+
+      /* heart */
+      .heart {
+        width: 260px;
+        height: 230px;
+        background: #1e3a5f;
+        position: relative;
+        margin: auto;
+        transform: rotate(-45deg);
+        border-radius: 30px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        z-index: 2;
+      }
+
+      .heart::before {
+        content: "";
+        width: 260px;
+        height: 260px;
+        background: #1e3a5f;
+        border-radius: 50%;
+        position: absolute;
+        z-index: 2;
+      }
+
+      .heart::after {
+        content: "";
+        width: 260px;
+        height: 230px;
+        background: #1e3a5f;
+        border-radius: 50%;
+        position: absolute;
+        z-index: 2;
+      }
+
+      .heart::before {
+        top: -120px;
+        left: 0;
+      }
+
+      .heart::after {
+        left: 120px;
+        top: 0;
+      }
+
+      /* lock */
+      .lock {
+        position: absolute;
+        top: -100px;
+        left: 45%;
+        transform: translateX(-50%) rotate(40deg);
+        z-index: 0;
+      }
+
+      .lock-top {
+        width: 150px;
+        height: 100px;
+        border: 15px solid white;
+        border-bottom: none;
+        border-radius: 80px 80px 0 0;
+        margin: 200px;
+        margin-top: -110px;
+        margin-right: -45px;
+        margin-left: 160px;
+        transition: 0.5s;
+        z-index: 1;
+      }
+
+      .lock-open {
+        transform: rotate(-35deg) translateX(-25px);
+      }
+
+      /* inputs */
+      .code-box {
+        position: absolute;
+        top: 30px;
+        left: 50%;
+        right: 5px;
+        transform: translateX(-50%) rotate(45deg);
+        z-index: 6;
+        display: flex;
+        gap: 10px;
+      }
+
+      .code-box input {
+        width: 45px;
+        height: 55px;
+        border: none;
+        border-radius: 12px;
+        text-align: center;
+        font-size: 22px;
+        background: #e6d5ff;
+        outline: none;
+      }
+
+      /* button */
+      .enter-btn {
+        position: absolute;
+        left: 40%;
+        height: 50px;
+        top: 105px;
+        transform: translateX(-50%) rotate(45deg);
+        z-index: 6;
+        padding: 12px 28px;
+        border: none;
+        border-radius: 30px;
+        background: #7a1f3d;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        letter-spacing: 1px;
+      }
+
+      .error {
+        position: absolute;
+        top: 55px;
+        width: 100%;
+        text-align: center;
+        color: #444;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="small-title">PIN LOCKED LOVE LETTER</div>
+
+      <h1>Happy Monthsary Mahal</h1>
+
+      <div class="message" id="message">Enter the code.</div>
+
+      <div class="heart">
+        <!-- lock -->
+        <div class="lock">
+          <div class="lock-top" id="lockTop"></div>
+        </div>
+
+        <!-- code -->
+        <div class="code-box">
+          <input maxlength="1" id="n1" />
+          <input maxlength="1" id="n2" />
+          <input maxlength="1" id="n3" />
+          <input maxlength="1" id="n4" />
+        </div>
+
+        <!-- button -->
+        <button class="enter-btn" onclick="checkCode()">ENTER</button>
+      </div>
+    </div>
+
+    <audio id="Unlock" src="unlock sound.mp3"></audio>
+
+    <script>
+      function checkCode() {
+        let code =
+          document.getElementById("n1").value +
+          document.getElementById("n2").value +
+          document.getElementById("n3").value +
+          document.getElementById("n4").value;
+
+        if (code === "0114") {
+          // open lock animation
+          document.getElementById("lockTop").classList.add("lock-open");
+
+          document.getElementById("message").innerHTML = "Unlocked ❤️";
+
+          document.getElementById("Unlock").play();
+
+          // redirect
+          setTimeout(() => {
+            window.location.href = "mails.html";
+          }, 1500);
+        } else {
+          document.getElementById("message").innerHTML =
+            "Wrong code. Try again.";
+        }
+      }
+    </script>
+  </body>
+</html>
